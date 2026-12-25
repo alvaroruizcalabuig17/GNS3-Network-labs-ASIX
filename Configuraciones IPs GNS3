@@ -1,0 +1,29 @@
+# 01 - Puesta en marcha de GNS3 y captura con Wireshark
+
+## 🎯 Objetivo
+Configurar una topología básica en **GNS3** con dos equipos virtuales (`VPCS`) conectados a través de un conmutador Ethernet genérico, verificar la conectividad mediante `ping` y analizar las tramas ICMP en tiempo real usando **Wireshark**.
+
+---
+
+## 🖥️ Topología y Direccionamiento IP
+
+| Dispositivo | Interfaz | Dirección IP | Máscara de subred |
+| :--- | :--- | :--- | :--- |
+| **PC1 (VPCS)** | `Ethernet0` | `10.0.0.1` | `255.0.0.0` (`/8`) |
+| **PC2 (VPCS)** | `Ethernet0` | `10.0.0.2` | `255.0.0.0` (`/8`) |
+| **Switch1** | `e0`, `e1` | *Capa 2 (No gestionable)* | - |
+
+---
+
+## ⚙️ Configuración de los equipos (VPCS)
+
+En la consola de **PC1**:
+```text
+ip 10.0.0.1 255.0.0.0
+save
+```
+
+En la consola de **PC2**:
+```text
+ip 10.0.0.2 255.0.0.0
+save
